@@ -894,7 +894,7 @@ handle_page_creation_or_append(page_title, DATABASE_ID, content_sections)
 # !pip install chart_studio
 
 # import chart_studio
-# chart_studio.tools.set_credentials_file(username='snowde', api_key='AdSAPaBisfTTFZr6Szxw')
+# chart_studio.tools.set_credentials_file(username='snowde', api_key='your_plotly_api_key')
 
 # # # Install necessary packages
 # # !pip install PyGithub

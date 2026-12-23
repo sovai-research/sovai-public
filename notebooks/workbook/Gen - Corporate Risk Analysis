@@ -21,7 +21,7 @@
     "import sovai as sov\n",
     "import pandas as pd\n",
     "\n",
-    "sov.token_auth(token=\"22fd808d-0947-45f1-995a-82346b921f0f\") "
+    "sov.token_auth(token=\"your_sovai_token\") "
    ]
   },
   {
@@ -886,7 +886,7 @@
     "\n",
     "\n",
     "    # Initialize Datawrapper with your access token\n",
-    "    dw = Datawrapper(access_token=\"Z9FqsGcQfCaeERekoelA1IjU4RBo4XcPhfsGY935YVNol54uN3QzITdFSZphaQov\")\n",
+    "    dw = Datawrapper(access_token=\"your_datawrapper_token\")\n",
     "    \n",
     "    chart_id = get_or_create_chart(dw, title, \"tables\")\n",
     "    print(f\"Chart ID: {chart_id}\")\n",
@@ -7043,7 +7043,7 @@
     "from datetime import datetime\n",
     "\n",
     "# Initialize Datawrapper with your API key\n",
-    "dw = Datawrapper(access_token=\"Z9FqsGcQfCaeERekoelA1IjU4RBo4XcPhfsGY935YVNol54uN3QzITdFSZphaQov\")\n",
+    "dw = Datawrapper(access_token=\"your_datawrapper_token\")\n",
     "\n",
     "def get_or_create_chart(dw, title, chart_type):\n",
     "    # Try to find an existing chart with the given title\n",
@@ -7212,7 +7212,7 @@
     "import numpy as np\n",
     "\n",
     "# Initialize Datawrapper with your API key\n",
-    "dw = Datawrapper(access_token=\"Z9FqsGcQfCaeERekoelA1IjU4RBo4XcPhfsGY935YVNol54uN3QzITdFSZphaQov\")\n",
+    "dw = Datawrapper(access_token=\"your_datawrapper_token\")\n",
     "\n",
     "# Function to normalize to [-1, 1] range\n",
     "# Function to normalize to [-1, 1] range\n",
@@ -8472,7 +8472,7 @@
     "from datawrapper import Datawrapper\n",
     "\n",
     "# Assuming you have your API key\n",
-    "dw = Datawrapper(access_token=\"Z9FqsGcQfCaeERekoelA1IjU4RBo4XcPhfsGY935YVNol54uN3QzITdFSZphaQov\")\n",
+    "dw = Datawrapper(access_token=\"your_datawrapper_token\")\n",
     "\n",
     "# Normalize function\n",
     "def normalize_minus1_to_1(series):\n",
