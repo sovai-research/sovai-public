@@ -665,13 +665,13 @@ def get_s3_filesystem(storage_provider):
     credentials = {
         'wasabi': {
             'endpoint': 'https://s3.wasabisys.com',
-                'access_key': 'KI07G4DK9XP5_fake_id_ECd0NH1VU',
-                'secret_key': 'kXLnJylZJ4ai_fake_id_DuA5BtbEq9N53dC1eFUmyVqsnCzRn'
+                'access_key': 'your_access_key',
+                'secret_key': 'your_secret_key'
         },
         'digitalocean': {
             'endpoint': 'https://nyc3.digitaloceanspaces.com',
-            'access_key': 'DO00U3NVdRFE2P8_fake_id_3JPDU2',
-            'secret_key': 'AuYt4sW4F02yR+ERdht_fake_id_g0n9dGX2Qk5xaLtZTUY+V+yQo'
+            'access_key': 'your_access_key',
+            'secret_key': 'your_secret_key'
         }
     }
 
