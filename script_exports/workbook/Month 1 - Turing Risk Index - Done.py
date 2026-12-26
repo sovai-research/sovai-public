@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # coding: utf-8
 
+# Saved in 2024. The data behind this notebook has been corrected since, so its figures are out of date.
+
 # In[ ]:
 
 
@@ -26,7 +28,7 @@ from github import Github
 import plotly.graph_objects as go
 
 def upload_file_to_github(plot_html, file_path_in_repo, commit_message="Add/update plot",
-                         env_path='/Users/dereksnow/Sovai/GitHub/SovAI/.env', repo_name="sovai-research/sovai-research.github.io", git_token_env_var='GIT_TOKEN'):
+                         env_path='.env', repo_name="sovai-research/sovai-research.github.io", git_token_env_var='GIT_TOKEN'):
     """
     Uploads or updates a file in the specified GitHub repository.
 
@@ -1053,9 +1055,7 @@ properties = {
     },
     "describe": {
         "intro": (
-            "Scatter plot showing the predictive relationship between Turing Risk (lagged by 1 period) "
-            f"and S&P 500 returns. The strong negative correlation ({correlation:.3f}) indicates that "
-            "higher Turing Risk typically precedes lower S&P 500 values."
+            "Scatter plot of Turing Risk (lagged by 1 period) and the S&P 500 index."
         ),
         "byline": "",
         "source-name": "Turing Risk Analysis",
@@ -1122,13 +1122,13 @@ content_sections  = {
     },
     "section_5": {
         "heading": "Short-Term Risk Management",
-        "content": "The strong negative relationship between Turing Risk and S&P 500 demonstrates the indicator's predictive power for market movements.",
+        "content": "Turing Risk and the S&P 500 index over the last 90 days.",
         "url": published_url_sandp[0]["url"],
         "list": None
     },
     "section_6": {
         "heading": "Correlation with S&P Returns",
-        "content": "The -0.735 correlation coefficient between lagged Turing Risk and S&P 500 returns indicates significant predictive ability for market direction.",
+        "content": "Turing Risk of the day before and the S&P 500 index.",
         "url": published_url[0]["url"],
         "list": None
     }

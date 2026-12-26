@@ -14,7 +14,7 @@
 # In[10]:
 
 
-# !pip install /Users/dereksnow/Sovai/GitHub/SovAI/dist/sovai-0.1.13-py3-none-any.whl
+# !pip install dist/sovai-0.1.13-py3-none-any.whl
 
 # In[ ]:
 
@@ -29,7 +29,7 @@ pip uninstall sovai -y
 # In[3]:
 
 
-!pip install /Users/dereksnow/Sovai/GitHub/SovAI/dist/sovai-0.2.11-py3-none-any.whl
+!pip install dist/sovai-0.2.11-py3-none-any.whl
 
 # In[4]:
 
