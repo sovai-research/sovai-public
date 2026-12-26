@@ -25,17 +25,17 @@
 # To fetch the **full data** multiple **tickers** or identifiers like **cusip** and **openfigi**:
 # 
 # ```python
-# df = sov.data("query", tickers=["9033434", "IB94343", "43432", "AAPL"])
+# df = sov.data("query", tickers=["AAPL", "594918104", "BBG001S5N8T1"])
 # ```
 # 
 # To filter **any dataframe** just write some queries:
 # 
 # ```python
-# df.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+# df.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 # ```
 # 
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
@@ -45,48 +45,48 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 df_short_vol_hist = sov.data("short/volume", full_history=True)
 
-# In[3]:
+# In[2]:
 
 
 df_short_vol_hist
 
 # ### Short Interest & Overshorted
 
-# In[4]:
+# In[3]:
 
 
 df_short = sov.data("short/over_shorted", tickers=["AAPL", "MSFT"])
 
-# In[5]:
+# In[4]:
 
 
 df_short.get_latest()
 
 # **Latest Data Full:**
 
-# In[6]:
+# In[5]:
 
 
 df_short_all = sov.data("short/over_shorted")
 
-# In[7]:
+# In[6]:
 
 
 df_short_all.sort_values("over_shorted")
 
 # ### Short Volume
 
-# In[24]:
+# In[7]:
 
 
 df_short_volume = sov.data("short/volume", tickers=["AAPL","AMZN", "META", "MSFT"])
 
-# In[25]:
+# In[8]:
 
 
 df_short_volume
 
-# In[27]:
+# In[9]:
 
 
 df_short_volume.plot_line("short_volume")

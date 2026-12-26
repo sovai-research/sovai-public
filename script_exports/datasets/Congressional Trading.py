@@ -8,19 +8,19 @@
 
 # ### Congressional Trading
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
 
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# In[6]:
+# In[2]:
 
 
 df_congress = sov.data("congress").sort_values("date")
 
-# In[7]:
+# In[3]:
 
 
 df_congress.tail()

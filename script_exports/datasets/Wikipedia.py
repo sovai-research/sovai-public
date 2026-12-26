@@ -25,17 +25,17 @@
 # To fetch the **full data** multiple **tickers** or identifiers like **cusip** and **openfigi**:
 # 
 # ```python
-# df = sov.data("query", tickers=["9033434", "IB94343", "43432", "AAPL"])
+# df = sov.data("query", tickers=["AAPL", "594918104", "BBG001S5N8T1"])
 # ```
 # 
 # To filter **any dataframe** just write some queries:
 # 
 # ```python
-# df.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+# df.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 # ```
 # 
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
@@ -43,59 +43,59 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
 
-# In[3]:
+# In[2]:
 
 
 df_wiki = sov.data("wikipedia/views", start_date="2024-03-30")
 
-# In[4]:
+# In[3]:
 
 
 df_wiki
 
-# In[5]:
+# In[4]:
 
 
 df_wiki = sov.data("wikipedia/views", start_date="2017-03-30", tickers=['IBM', 'BRK.A', 'TM', 'F', 'BMWYY', 'WMT', 'DIS', 'MSFT', 'WWE', 'GOOGL'], purge_cache=True)
 
 # An easy way to isolate a ticker
 
-# In[6]:
+# In[5]:
 
 
 df_wiki
 
-# In[7]:
+# In[6]:
 
 
 df_wiki.ticker("IBM")
 
 # An easy way to get a date range
 
-# In[8]:
+# In[7]:
 
 
 df_wiki.date("2023-03-30", "2024-05-04")
 
-# Grabbing all the data (takes 2 mins)
+# Grabbing all companies since October 2026 (`full_history=True` gives everything since 2015 and needs several GB of memory)
+
+# In[8]:
+
+
+df_wiki = sov.data("wikipedia/views", start_date="2026-10-01")
 
 # In[9]:
 
 
-df_wiki = sov.data("wikipedia/views", start_date="2015-03-30")
-
-# In[10]:
-
-
 df_wiki
 
-# In[11]:
+# In[10]:
 
 
 df_wiki_plot = df_wiki.reset_index()
 # df_wiki_plot = df_wiki_plot[df_wiki_plot["date"]>"2023-03-30"]
 
-# In[12]:
+# In[11]:
 
 
 import pandas as pd
@@ -142,7 +142,7 @@ def racing_chart(
     -------
     racing_barchart : plotly.graph_objects.Figure
     """
-    period_totals = df.groupby(df.columns[2]).sum(df.columns[1]).reset_index()
+    period_totals = df.groupby(df.columns[2])[df.columns[1]].sum().reset_index()
     # df[f'{df.columns[1]} %'] = df.groupby(df.columns[2])[df.columns[1]].transform(lambda x: x / x.sum())
     top_n_df = (df
         .sort_values([df.columns[2], df.columns[1]],
@@ -203,7 +203,7 @@ fig.layout.xaxis.range = [0.7, fig.layout.xaxis.range[1]]
 
 fig
 
-# In[13]:
+# In[12]:
 
 
 import pandas as pd

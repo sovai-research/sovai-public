@@ -25,13 +25,13 @@
 # To fetch the **full data** multiple **tickers** or identifiers like **cusip** and **openfigi**:
 # 
 # ```python
-# df = sov.data("query", tickers=["9033434", "IB94343", "43432", "AAPL"])
+# df = sov.data("query", tickers=["AAPL", "594918104", "BBG001S5N8T1"])
 # ```
 # 
 # To filter **any dataframe** just write some queries:
 # 
 # ```python
-# df.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+# df.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 # ```
 # 
 

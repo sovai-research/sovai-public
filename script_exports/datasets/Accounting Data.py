@@ -27,13 +27,13 @@
 # To fetch the **full data** multiple **tickers** or identifiers like **cusip** and **openfigi**:
 # 
 # ```python
-# df = sov.data("query", tickers=["9033434", "IB94343", "43432", "AAPL"])
+# df = sov.data("query", tickers=["AAPL", "594918104", "BBG001S5N8T1"])
 # ```
 # 
 # To filter **any dataframe** just write some queries:
 # 
 # ```python
-# df.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+# df.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 # ```
 # 
 
@@ -58,52 +58,52 @@ df_accounting = sov.data("accounting/weekly",  purge_cache=True)
 
 df_accounting
 
+# In[4]:
+
+
+df_accounting.filter(["cash_short_term > 10m", "net_income < 0"])
+
 # In[5]:
 
 
-df_accounting.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+df_accounting.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 
 # In[6]:
 
 
-df_accounting.filter(["sector = health", "get the companies with bottom two decile bankruptcy and top two decile breakout prediction and top two decile overshorted"])
-
-# In[7]:
-
-
-df_accounting = sov.data("accounting/weekly",  purge_cache=True, tickers=["AAPL","TLSA","MSFT"]); df_accounting.tail()
+df_accounting = sov.data("accounting/weekly",  purge_cache=True, tickers=["AAPL","TSLA","MSFT"]); df_accounting.tail()
 
 # #### Tickers Select
 # 
 # You can select tickers or identifiers like cusip and openfigi
 
-# In[5]:
+# In[7]:
 
 
 df_accounting = sov.data("accounting/weekly", tickers=["MSFT", "TSLA", "BBG001S5N8T1", "AMZN", "MMM", "MCD","DDD","0000006201"]); df_accounting
 
-# In[9]:
+# In[8]:
 
 
-df_accounting.filter(["cash_short_term > 10m", "ebitda > 10b", "bankruptcy_prediction < 10%"])
+df_accounting.filter(["cash_short_term > 10m", "ebitda > 10b"])
 
 # #### Processed Dataset
 
-# In[8]:
+# In[9]:
 
 
 df_accounting = sov.data("accounting/weekly", tickers=["MSFT", "TSLA", "META", "AMZN", "MMM", "MCD","DDD"]); df_accounting
 
-# In[17]:
+# In[10]:
 
 
 sov.plot("accounting/weekly", chart_type="balance", ticker="MSFT")
 
-# ### Intelligent Balance Sheet Analysis
+# ### Balance Sheet Analysis
 # 
-# This AI report takes around 2 minutes to run.
+# The report shows what changed in the balance sheet. Its written commentary comes from a language model, which is switched off at present.
 
-# In[6]:
+# In[11]:
 
 
 sov.report("accounting", report_type="balance_sheet", ticker="MSFT")
@@ -112,28 +112,28 @@ sov.report("accounting", report_type="balance_sheet", ticker="MSFT")
 # 
 # These are generally very large files when **`full_history` equals `True`**, as it essentially grabs the entire dataset.
 
-# In[ ]:
+# In[12]:
 
 
 # df_accounting = sov.data("accounting/weekly", full_history=True); df_accounting
 
 # **Fractional Difference Computation**
 
-# In[7]:
+# In[13]:
 
 
 df_accounting.fractional_difference()
 
 # **Unsupervised Feature Importance**
 
-# In[8]:
+# In[14]:
 
 
 df_accounting.importance()
 
 # **Unsupervised Feature Selection**
 
-# In[9]:
+# In[15]:
 
 
 df_accounting.select_features(variability=0.50)
@@ -153,65 +153,54 @@ df_accounting.select_features(variability=0.50)
 # 
 # These steps enhance the quality and interpretability of the data, enabling more accurate and reliable financial analysis and modeling.
 
-# In[11]:
+# In[16]:
 
 
 df_accounting.fractional_difference().select_features().feature_importance().importance_reorder().orthogonalize_features().percentile()
 
-# In[7]:
+# In[17]:
 
 
+# This chart is interactive: run the cell to see it.
 sov.plot("accounting", chart_type="cashflows", df=df_accounting)
 
-# In[52]:
+# In[18]:
 
 
+# This chart is interactive: run the cell to see it.
 sov.plot("accounting", chart_type="assets", df=df_accounting)
 
 # **Perform Accounting Nowcasting**
 
-# In[ ]:
+# In[19]:
 
 
 df_accounting.nowcast_data("total_revenue")
 
-# In[ ]:
+# In[20]:
 
 
+# This chart is interactive: run the cell to see it.
 df_accounting.query("ticker=='TSLA'").nowcast_plot("total_revenue")
 
-# In[50]:
+# In[21]:
 
 
 df_accounting.plot_line("total_revenue")
 
 # ### Accounting Distance Comparison
 
-# In[17]:
+# In[22]:
 
 
 df_accounting.distance(on="ticker")
 
-# In[18]:
+# In[23]:
 
 
 df_accounting.percentile("date").distance(on="ticker")
 
-# In[19]:
+# In[24]:
 
 
 df_accounting.relative_distance(on="ticker")
-
-# #### Try generating code with `sov.code`
-
-# In[20]:
-
-
-import sovai as sov
-
-df = sov.code("get 'accounting/weekly' data between 2020 and 2021 for apple, microsoft and five more similar stocks", run=True, verbose=True)
-
-# In[21]:
-
-
-df

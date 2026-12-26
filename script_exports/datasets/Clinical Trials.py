@@ -8,7 +8,7 @@
 
 # ## Clinical Trials
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
@@ -17,27 +17,29 @@ import pandas as pd
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # Prediction Data
+# 
+# `success_prediction` is the chance that a trial is completed and not stopped. It is a weak signal: use it to rank trials, never alone. It is blank where a trial has no score. `economic_effect`, `duration_prediction` and `success_composite` are no longer calculated and are blank.
 
-# In[3]:
+# In[2]:
 
 
 df_apps = sov.data("clinical/predict", tickers=["PFE"], start_date = "2024-01-01", end_date= "2025-02-01",  purge_cache=True)
 
 # Trial Descriptions
 
-# In[ ]:
+# In[3]:
 
 
 df_trials = sov.data("clinical/trials", tickers=["PFE","LLY"], start_date="2022", purge_cache=True); df_trials.tail()
 
 # Visual Analysis
 
-# In[25]:
+# In[4]:
 
 
 df = sov.data("clinical/predict", tickers=["PFE","LLY"], start_date="2022", purge_cache=True)
 
-# In[41]:
+# In[5]:
 
 
 import pandas as pd
@@ -51,14 +53,13 @@ tickers  = ['LLY', 'PFE']          # order matters: LLY first
 colors   = {'LLY': '#1f77b4', 'PFE': '#ff7f0e'}
 
 # ------------- DATA & LOWESS -------------
-df = df_apps.reset_index().sort_values(['ticker', 'date'])
+df = df.reset_index().dropna(subset=[metric]).sort_values(['ticker', 'date'])
 
-def add_loess(g, y=metric, frac=0.2):
+def loess(g, y=metric, frac=0.2):
     x = (g['date'] - pd.Timestamp('1970-01-01')).dt.days
-    g['loess'] = lowess(g[y], x, frac=frac)[:, 1]
-    return g
+    return pd.Series(lowess(g[y], x, frac=frac, return_sorted=False), index=g.index)
 
-df = df.groupby('ticker', group_keys=False).apply(add_loess)
+df['loess'] = pd.concat([loess(g) for _, g in df.groupby('ticker')])
 
 # ------------- FIGURE 1: shared y‑axis -----------------
 fig_shared = px.scatter(
@@ -158,34 +159,34 @@ fig_twin.show()
 
 
 
-# In[12]:
+# In[6]:
 
 
-df_apps = sov.data("clinical/trials", start_date="2025-01-20", verbose=False)
+df_apps = sov.data("clinical/trials", start_date="2026-10-01")
 
-# In[15]:
+# In[7]:
 
 
 df_apps.sample(5)
 
-# In[42]:
+# In[8]:
 
 
 df_apps["links"] = "https://clinicaltrials.gov/study/" + df_apps["trial_id"]
 
-# In[43]:
+# In[9]:
 
 
 df_apps.head()
 
 # Trial Information
 
-# In[54]:
+# In[10]:
 
 
 df_lly = sov.data("clinical/trials", tickers=["LLY"]) 
 
-# In[55]:
+# In[11]:
 
 
 df_lly
