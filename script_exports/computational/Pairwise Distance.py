@@ -20,42 +20,42 @@
 #    1. Tucker Decomposition
 # 
 
-# In[26]:
+# In[1]:
 
 
 import sovai as sov
 
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# In[31]:
+# In[2]:
 
 
 # Load ratios - takes around 
 df_factors = sov.data("factors/accounting", start_date="2020-01-26", purge_cache=True); df_factors.head()
 
-# In[32]:
+# In[3]:
 
 
 df_factors.query("ticker == 'AAPL'").align(df_factors.query("ticker == 'AMZN'"), join='inner', axis=0)
 
-# In[33]:
+# In[4]:
 
 
 df_slice = df_factors.select_stocks("mega").date_range("2020-01-01")
 
 # ### Standard Cross-Sectional Distance (Mean, Cosine)
 
-# In[8]:
+# In[5]:
 
 
 dist_matrix = df_slice.distance()
 
-# In[9]:
+# In[6]:
 
 
 dist_matrix
 
-# In[10]:
+# In[7]:
 
 
 dist_matrix.sort_values("AAPL")[["AAPL"]].T
@@ -64,31 +64,31 @@ dist_matrix.sort_values("AAPL")[["AAPL"]].T
 
 # The extracted features include `mean`, `ske`, `std` (standard deviation), `diffm` (first difference mean), `zcr` (zero crossing rate), `mac` (mean absolute change), `sc` (spectral centroid), `tp` (turning points), `acl1` (autocorrelation at lag 1), `hjorthm` (Hjorth mobility), `hurst` (Hurst exponent), `hist` (histogram mode with 5 bins), and `timerev` (time reversibility statistic). These features capture various aspects of the time series, including central tendency, variability, complexity, and temporal characteristics.
 
-# In[11]:
+# In[8]:
 
 
 features = ['mean', 'skew', 'std', 'diffm', 'zcr', 'mac', 'sc', 'tp', 'acl1', 'hjorthm', 'hurst', 'hist', 'timerev']
 
 dist_matrix_all = df_slice.distance(orient="cross-sectional", on='ticker', distance='cosine', calculations=features)
 
-# In[12]:
+# In[9]:
 
 
 dist_matrix_all
 
-# In[13]:
+# In[10]:
 
 
 dist_matrix_all.sort_values("AAPL")[["AAPL"]].T
 
 # *If you don't want to use the cosine distance to calculate the matrix, you can also use `euclidean` distance:
 
-# In[14]:
+# In[11]:
 
 
 dist_matrix_all = df_slice.distance(orient="cross-sectional", distance='euclidean', calculations=features)
 
-# In[15]:
+# In[12]:
 
 
 dist_matrix_all.sort_values("AAPL")[["AAPL"]].T
@@ -99,24 +99,24 @@ dist_matrix_all.sort_values("AAPL")[["AAPL"]].T
 
 # You could also try `spearman` for a non-linear monotonic correlation measure.
 
-# In[16]:
+# In[13]:
 
 
 dist_matrix_pearson = df_slice.distance(orient="time-series", metric="pearson")
 
-# In[17]:
+# In[14]:
 
 
 dist_matrix_pearson.sort_values("AAPL")[["AAPL"]].T
 
 # #### Dynamic Time Warping (slow)
 
-# In[18]:
+# In[15]:
 
 
 dist_matrix_dtw = df_slice.distance(orient="time-series", metric="dtw")
 
-# In[23]:
+# In[16]:
 
 
 dist_matrix_dtw.sort_values("AAPL")[["AAPL"]].T
@@ -147,12 +147,12 @@ dist_matrix_dtw.sort_values("AAPL")[["AAPL"]].T
 # 
 # These metrics capture a wide range of time series characteristics, including shape, statistical properties, complexity, and information content. They allow for comprehensive comparison of time series data, accommodating different aspects of similarity and difference in temporal patterns.
 
-# In[20]:
+# In[17]:
 
 
 dist_matrix_dtw = df_slice.distance(orient="time-series", metric="tsallis_entropy")
 
-# In[21]:
+# In[18]:
 
 
 dist_matrix_dtw.sort_values("AAPL")[["AAPL"]].T
@@ -161,17 +161,17 @@ dist_matrix_dtw.sort_values("AAPL")[["AAPL"]].T
 
 # The Tucker decomposition is our only panel distance metric, it can be seen as a generalisation of the CP decomposition: it decomposes the tensor into a small core tensor and factor matrices.
 
-# In[34]:
+# In[19]:
 
 
 dist_matrix_tucker = df_slice.distance(orient="panel")
 
-# In[35]:
+# In[20]:
 
 
 dist_matrix_tucker
 
-# In[36]:
+# In[21]:
 
 
 dist_matrix_tucker.sort_values("AAPL")[["AAPL"]].T
@@ -180,7 +180,7 @@ dist_matrix_tucker.sort_values("AAPL")[["AAPL"]].T
 # 
 # Every distance calculation above was done be default accross `on="ticker"` we can also specify `on="date"`.
 
-# In[37]:
+# In[22]:
 
 
 ## All previous functions converted to "date"
@@ -192,12 +192,12 @@ dist_matrix_dtw = df_slice.distance(orient="time-series", on="date", metric="dtw
 dist_matrix_tsent = df_slice.distance(orient="time-series", on="date", metric="tsallis_entropy")
 dist_matrix_tucker = df_slice.distance(orient="panel", on="date")
 
-# In[38]:
+# In[23]:
 
 
 dist_matrix_cos
 
-# In[39]:
+# In[24]:
 
 
 date = dist_matrix_cos.index.max()

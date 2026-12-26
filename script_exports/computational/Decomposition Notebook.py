@@ -8,30 +8,31 @@
 
 # ## Time Decomposition Notebook
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
 
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# In[3]:
+# In[2]:
 
 
 # Load ratios - takes around 5 mins to load data 
 df_accounting = sov.data("accounting/weekly", start_date="2023-01-26").select_stocks("mega")
 
-# In[5]:
+# In[3]:
 
 
 df_time = df_accounting.time_decomposition(method="data", ticker="AAPL", feature="total_revenue"); df_time.tail()
 
-# In[6]:
+# In[4]:
 
 
 df_time.attrs["stats"]
 
-# In[7]:
+# In[5]:
 
 
+# This chart is interactive: run the cell to see it.
 df_accounting.time_decomposition(method="plot", ticker="AAPL", feature="total_revenue")

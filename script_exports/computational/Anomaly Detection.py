@@ -10,7 +10,7 @@
 
 # Global anomalies look at the entire dataset, local anomalies focus on neighborhoods, and cluster anomalies consider the multi-dimensional structure of the data.
 
-# In[3]:
+# In[1]:
 
 
 import sovai as sov
@@ -19,22 +19,22 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # ### Multivariate Anomaly Detection - Accounting Factors
 
-# In[11]:
+# In[2]:
 
 
 # Load ratios - takes around 
-df_factors = sov.data("factors/accounting", purge_cache=True, start_date="2021"); df_factors.head()
+df_factors = sov.data("factors/accounting", purge_cache=True, start_date="2023-12-01").select_stocks("mega"); df_factors.head()
 
 # #### Local, Global, and Cluster Scores (For NVDA)
 
-# I only want to look at the last **three years**, the data should be in **percentile format**
+# I only want to look at the largest companies and the last **three years**, the data should be in **percentile format**
 
-# In[12]:
+# In[3]:
 
 
 import pandas as pd
 
-ticker = "TSLA"
+ticker = "NVDA"
 
 df_last_3_years = df_factors.loc[(slice(None), slice(pd.Timestamp.now() - pd.DateOffset(years=3), None)), :]
 
@@ -42,36 +42,36 @@ df_last_3_years = df_last_3_years.percentile()
 
 df_anomaly_scores = df_last_3_years.anomalies("scores",ticker)
 
-# In[13]:
+# In[4]:
 
 
 df_anomaly_scores
 
-# In[14]:
+# In[5]:
 
 
 df_anomaly_scores.plot_line("local_anomaly_score", n=50)
 
-# In[15]:
+# In[6]:
 
 
 df_anomaly_scores.query("ticker ==@ticker").reset_index().set_index(["date"]).drop(columns=['ticker']).plot()
 
-# In[16]:
+# In[7]:
 
 
 import plotly.express as px
 
 px.area(df_anomaly_scores.query("ticker == 'NVDA'").reset_index().set_index("date").drop(columns=['ticker']), title="NVDA Anomaly Scores Over Time", labels={"value": "Anomaly Score", "variable": "Feature"}, line_shape="spline").show()
 
-# In[17]:
+# In[8]:
 
 
 import plotly.express as px
 
 px.bar(df_anomaly_scores.query("ticker == 'NVDA'").reset_index().melt(id_vars=['date', 'ticker'], var_name='Feature', value_name='Anomaly Score'), x='date', y='Anomaly Score', color='Feature', title="NVDA Anomaly Scores Over Time", barmode='stack').show()
 
-# In[18]:
+# In[9]:
 
 
 import plotly.graph_objects as go
@@ -149,7 +149,7 @@ fig.show()
 
 # Here we can also analyse at a feature level what causes the anomalies for the security-date combinations.
 
-# In[19]:
+# In[10]:
 
 
 def most_anomalous_features(df, ticker, years=3):
@@ -188,60 +188,60 @@ def most_anomalous_features(df, ticker, years=3):
     return sorted_result
 
 
-# In[20]:
+# In[11]:
 
 
 # Local Most Anomalous Features
 df_local = df_last_3_years.anomalies("local", ticker=ticker); df_local.head()
 
-# In[21]:
+# In[12]:
 
 
 result = most_anomalous_features(df_local, ticker='NVDA'); result
 
-# In[22]:
+# In[13]:
 
 
 ## Global Most Anomalous Features
 df_global = df_last_3_years.anomalies("global", ticker=ticker); df_global.head()
 
-# In[23]:
+# In[14]:
 
 
 result = most_anomalous_features(df_global, ticker='NVDA'); result
 
-# In[25]:
+# In[15]:
 
 
 df_last_3_years
 
-# In[26]:
+# In[16]:
 
 
 ## Clustered Most Anomalous Features
 df_cluster = df_last_3_years.anomalies("cluster", ticker=ticker); df_cluster.head()
 
-# In[27]:
+# In[17]:
 
 
 result = most_anomalous_features(df_cluster, ticker='NVDA'); result
 
-# In[28]:
+# In[18]:
 
 
 df_full = (df_local + df_global + df_cluster)/3
 
-# In[29]:
+# In[19]:
 
 
 result = most_anomalous_features(df_full, ticker='NVDA'); result
 
-# In[30]:
+# In[20]:
 
 
 df_full[[result.reset_index()["index"].values[0][0]]].query("ticker == @ticker").plot_line()
 
-# In[31]:
+# In[21]:
 
 
 df_last_3_years[[result.reset_index()["index"].values[0][0]]].query("ticker == @ticker").plot_line()
@@ -250,12 +250,12 @@ df_last_3_years[[result.reset_index()["index"].values[0][0]]].query("ticker == @
 
 # The positive and negative reconstruction error can give us the direction of the anomaly
 
-# In[32]:
+# In[22]:
 
 
 df_recons = df_factors.anomalies("reconstruction", "TSLA")
 
-# In[33]:
+# In[23]:
 
 
 df_recons.head()

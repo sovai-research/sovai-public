@@ -24,33 +24,33 @@ df_comprehensive = sov.data("factors/comprehensive")
 
 # Let's focus on the sensitivity of firms on business_risk indicators, high value means they move in close conjunction with business risks. 
 
-# In[8]:
+# In[3]:
 
 
 df_risk = df_comprehensive.get_latest("business_risk")[["business_risk"]]; df_risk
 
-# There are a lot of small firms in this list, I would like to isolate only large caps.
+# There are a lot of small firms in this list, I would like to isolate only large caps. `select_stocks` uses the size of today: it is for finding companies now, not for a backtest.
 
-# In[10]:
+# In[4]:
 
 
 df_mega = df_risk.select_stocks("mega"); df_mega
 
 # From the large cap's I would prefer to select those with business risk sensitivity below 10 percent. 
 
-# In[12]:
+# In[5]:
 
 
 df_ten = df_mega.query("business_risk <= 10")
 
-# In[13]:
+# In[6]:
 
 
 df_ten
 
 # And of course all of this could be written in one line! 
 
-# In[15]:
+# In[7]:
 
 
 df_ten = sov.data("factors/comprehensive").get_latest("business_risk")[["business_risk"]].select_stocks("mega").query("business_risk <= 10"); df_ten

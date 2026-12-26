@@ -6,7 +6,7 @@
 
 !pip install uv && uv pip install sovai['full'] --system > output.log 2>&1
 
-# In[4]:
+# In[1]:
 
 
 import sovai as sov
@@ -24,40 +24,40 @@ df_mega = df_accounting.select_stocks("mega")
 # All these methods return the same number of columns as the input DataFrame. They transform the data while maintaining the original dimensionality, which is crucial for many financial applications where each feature represents a specific economic or financial metric. 
 # 
 # 1. Orthogonalization might be preferred when you want to remove correlations but keep the overall structure of the data.
-# 1. Neutralization might be used when you want to focus on the unique aspects of each feature, removing common market factors.
+# 1. Neutralization takes out what the features have in common.
 
 # ### Orthogonalization
 # 
 # Orthogonalization transforms a set of features into a new set of uncorrelated (perpendicular) features while preserving the original information content.
 
-# In[5]:
+# In[2]:
 
 
 # Gram-Schmidt method
 df_mega.orthogonalize_features(method='gram_schmidt')
 
-# In[6]:
+# In[3]:
 
 
 # QR method
 df_mega.orthogonalize_features(method='qr')
 
 # ### Neutralization
-# Neutralization reduces the influence of common factors across features, typically by removing one or more principal components, leaving only the unique aspects of each feature.
+# Neutralization reduces the influence of common factors across features, typically by removing principal components. `pca` and `svd` keep only the last component, the one that explains least, so every column then follows the same single series. `iterative_regression` keeps of each feature what the others do not explain.
 
-# In[7]:
+# In[4]:
 
 
 # PCA method
 df_mega.neutralize_features(method='pca')
 
-# In[8]:
+# In[5]:
 
 
 # SVD method
 df_mega.neutralize_features(method='svd')
 
-# In[9]:
+# In[6]:
 
 
 # Iterative Regression method (very slow method, run with small datasets)

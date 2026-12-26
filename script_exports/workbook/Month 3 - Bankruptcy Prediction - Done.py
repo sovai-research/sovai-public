@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # coding: utf-8
 
+# Saved in 2024. The data behind this notebook has been corrected since, so its figures are out of date.
+
 # In[ ]:
 
 
@@ -299,7 +301,7 @@ from github import Github
 import plotly.graph_objects as go
 
 def upload_file_to_github(plot_html, file_path_in_repo, commit_message="Add/update plot",
-                         env_path='/Users/dereksnow/Sovai/GitHub/SovAI/.env', repo_name="sovai-research/sovai-research.github.io", git_token_env_var='GIT_TOKEN'):
+                         env_path='.env', repo_name="sovai-research/sovai-research.github.io", git_token_env_var='GIT_TOKEN'):
     """
     Uploads or updates a file in the specified GitHub repository.
 

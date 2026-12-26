@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # coding: utf-8
 
+# Saved in 2025. The data behind this notebook has been corrected since, so its figures are out of date.
+
 # In[ ]:
 
 
@@ -423,7 +425,7 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 df_breakout = sov.data("breakout"); df_breakout
 
-# Let's look at the latest data, although the model is explicity trained on the long-side, the short-side could also contain some positive signal.
+# Let's sort the latest data by slope.
 
 # In[ ]:
 
@@ -444,8 +446,7 @@ df_breakout
 
 # Let's plot a simple prediction over time.
 
-# Let's also add some confidence intervals:
-# (1) Change of slope is a **strong** indicator, (2) change of slope + above/below 50% is a **very strong** indicator. 
+# Let's also add the band around the score. It is wide: do not read it as a trading signal.
 
 # In[ ]:
 
