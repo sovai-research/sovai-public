@@ -8,35 +8,27 @@
 
 # ## Core Economic Data
 
-# In[2]:
-
-
-# Macro Features are Dynamic (Let's lt it run then add parquet)
-
-# In[4]:
+# In[1]:
 
 
 import sovai as sov
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
+# 
+# The figures are today's revised ones, not those known in that month. Gaps are filled from earlier months.
 
-# In[6]:
-
-
-sov.update_data_files()
-
-# In[5]:
+# In[2]:
 
 
 df_macro = sov.data("macro/features")
 
-# In[4]:
+# In[3]:
 
 
 df_macro
 
-# In[3]:
+# In[4]:
 
 
 df_macro

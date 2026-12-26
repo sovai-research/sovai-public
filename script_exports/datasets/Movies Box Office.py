@@ -8,25 +8,27 @@
 
 # ## Box Office Movies
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
+# 
+# The data ends on 3 March 2026. Previews stand in it twice, so leave out the rows with `days_in_release` = 0 when you add up sales.
 
-# In[3]:
+# In[2]:
 
 
 df_movies = sov.data("movies/boxoffice")
 
-# In[4]:
+# In[3]:
 
 
 df_movies.sort_values("date")
 
-# In[6]:
+# In[4]:
 
 
 import pandas as pd
@@ -37,6 +39,7 @@ import plotly.graph_objects as go
 df = df_movies.reset_index().copy()
 # Extract the year from the 'date' column
 df = df.dropna(subset=["date"])
+df = df[df["days_in_release"] > 0]
 df['year'] = df['date'].dt.year
 
 # Group by ticker and year, summing the gross
@@ -70,11 +73,11 @@ fig = go.Figure(data=go.Heatmap(
     y=pivot_data_top20.index,
     colorscale='Viridis',
     colorbar=dict(title='Gross'),
-    hovertemplate='Ticker: %{y}<br>Year: %{x}<br>Gross: $%{z:.2f}M<extra></extra>'
+    hovertemplate='Ticker: %{y}<br>Year: %{x}<br>Gross: $%{z:,.0f}<extra></extra>'
 ))
 
 fig.update_layout(
-    title='Total Box Office Gross by Ticker and Year (Top 20)',
+    title='Total Box Office Gross by Ticker and Year (Top 15)',
     xaxis_title='Year',
     yaxis_title='Ticker',
     yaxis_autorange='reversed',

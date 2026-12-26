@@ -8,75 +8,75 @@
 
 # ## Business, Political, and Market Risk (Turing Risk)
 
-# This dataset is perhaps better viewed through a dashboard, please use your login details to acces sit here.
+# Each value shows where a series stood that day in its own history up to that day. The figures are mostly today's revised ones. Use the total from January 1992 on, because before that it rests on few inputs.
 
 # **All Risks**
 
-# In[6]:
+# In[1]:
 
 
 import sovai as sov
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# In[8]:
+# In[2]:
 
 
 df_risks = sov.data("risks",  purge_cache=True); df_risks.tail()
 
-# In[10]:
+# In[3]:
 
 
 # sov.data("risks/plot/turing_risk_plot", plot=True)
 
-# In[11]:
+# In[4]:
 
 
-df_risks = sov.data("risks"); df_risks.tail()
+df_risks = sov.data("risks", start_date="1992-01-01"); df_risks.tail()
 
-# In[16]:
+# In[5]:
 
 
 df_risks[["MARKET_RISK","BUSINESS_RISK","POLITICAL_RISK","TURING_RISK"]].tail(15400).plot()
 
-# In[17]:
+# In[6]:
 
 
 df_risks[["RECESSION_6","RECESSION_12","RECESSION_24"]].tail(1000).plot()
 
 # **Business Risks**
 
-# In[13]:
+# In[7]:
 
 
 df_business = sov.data("risks/business"); df_business.tail()
 
 # **Political Risks**
 
-# In[5]:
+# In[8]:
 
 
 df_political = sov.data("risks/politics"); df_political.tail()
 
 # **Market Risks**
 
-# In[6]:
+# In[9]:
 
 
 df_market = sov.data("risks/market"); df_market.tail()
 
 # **Computations**
 
-# In[19]:
+# In[10]:
 
 
 df_risks_agg = sov.compute('risk-aggregates', df=df_risks); df_risks_agg.tail()
 
-# In[20]:
+# In[11]:
 
 
 df_risks_agg.plot_line("MANUFACTURING_SENTIMENT")
 
-# In[21]:
+# In[12]:
 
 
 df_risks.plot_line("TURING_RISK")

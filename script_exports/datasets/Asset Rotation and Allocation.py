@@ -8,11 +8,11 @@
 
 # ## Asset Rotation & Allocation
 
-# This dataset is perhaps better viewed through a dashboard, please use your login details to acces sit here.
+# Monthly weights and scores for five asset classes. The last 96 months are forecasts, which can change a lot from one run to the next. In our test the past weights earned no more than equal weights, once the house prices inside `real_estate` are left out.
 
-# **All Risks**
+# **All Weights and Scores**
 
-# In[3]:
+# In[1]:
 
 
 import sovai as sov
@@ -20,32 +20,32 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 ## addition
 
-# In[4]:
+# In[2]:
 
 
 df_allocate = sov.data("allocation/all"); df_allocate
 
-# In[ ]:
+# In[3]:
 
 
 df_past = sov.data("allocation/past"); df_past 
 
-# In[6]:
+# In[4]:
 
 
 df_future = sov.data("allocation/future"); df_future
 
-# In[7]:
+# In[5]:
 
 
 df_returns = sov.data("allocation/returns"); df_returns
 
-# In[8]:
+# In[6]:
 
 
 sov.plot("allocation", "line")
 
-# In[8]:
+# In[7]:
 
 
 sov.plot("allocation", "stacked")
