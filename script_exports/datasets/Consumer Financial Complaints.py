@@ -8,19 +8,19 @@
 
 # ## Consumer Financial Complaint
 
-# In[8]:
+# In[1]:
 
 
 import sovai as sov
 
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# In[9]:
+# In[2]:
 
 
-df_complaints = sov.data("complaints/public", tickers=["WFC","EXPGY"]); df_complaints.tail()
+df_complaints = sov.data("complaints/public", tickers=["WFC"]); df_complaints.tail()
 
-# In[10]:
+# In[3]:
 
 
 import pandas as pd
@@ -31,15 +31,16 @@ import plotly.express as px
 
 df_complaints = df_complaints.reset_index()
 
-wells_df = df_complaints[df_complaints["ticker"]=="WFC"]
+wells_df = df_complaints[df_complaints["ticker"]=="WFC"].copy()
 
 wells_df['date'] = pd.to_datetime(wells_df['date'])
 
-# Resample the data by week and calculate the mean of 'total_risk'
-weekly_data = wells_df.resample('M', on='date')['complaint_score'].mean().reset_index()
+# Resample the data by month and calculate the mean of 'total_risk_rating' (blank before 2013)
+# Each year has its own model, so the level steps on 1 January: compare companies on one date, not one company over the years
+monthly_data = wells_df.resample('ME', on='date')['total_risk_rating'].mean().dropna().reset_index()
 
 # Create the line plot using Plotly Express
-fig = px.line(weekly_data, x='date', y='complaint_score', title='Weekly Mean Total Risk')
+fig = px.line(monthly_data, x='date', y='total_risk_rating', title='Monthly Mean Total Risk')
 
 # Update the axis labels
 fig.update_xaxes(title='Date')
@@ -48,7 +49,7 @@ fig.update_yaxes(title='Mean Total Risk')
 # Show the plot
 fig.show()
 
-# In[11]:
+# In[4]:
 
 
 df_complaints = sov.data("complaints/public"); df_complaints.tail()

@@ -25,17 +25,17 @@
 # To fetch the **full data** multiple **tickers** or identifiers like **cusip** and **openfigi**:
 # 
 # ```python
-# df = sov.data("query", tickers=["9033434", "IB94343", "43432", "AAPL"])
+# df = sov.data("query", tickers=["AAPL", "594918104", "BBG001S5N8T1"])
 # ```
 # 
 # To filter **any dataframe** just write some queries:
 # 
 # ```python
-# df.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+# df.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 # ```
 # 
 
-# In[3]:
+# In[1]:
 
 
 import sovai as sov
@@ -43,27 +43,32 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Standard Ratios
 
-# In[4]:
+# In[2]:
 
 
 df_ratios = sov.data("ratios/normal", tickers=["TSLA", "META","MSFT"], start_date="2024-02-20"); df_ratios.tail()
 
-# In[29]:
+# In[3]:
 
 
 df_ratios = sov.data("ratios/relative", tickers=["TSLA", "META","MSFT"], start_date="2024-02-20"); df_ratios.tail()
 
-# In[13]:
+# In[4]:
 
 
-df_ratiosdf_ratios
+df_ratios
 
-# In[9]:
+# In[5]:
 
 
-df_summary = sov.data("ratios/relative",  tickers=["AAPL", "TSLA"], verbose=True, purge_cache=True)
+df_summary = sov.data("ratios/relative",  tickers=["AAPL", "TSLA"], purge_cache=True)
 
-# In[10]:
+# In[6]:
+
+
+df_summary
+
+# In[7]:
 
 
 df_summary
@@ -71,65 +76,51 @@ df_summary
 # In[8]:
 
 
-import pandas as pd
-df = pd.read_parquet("https://storage.googleapis.com/sovai-public/concats/filters/latest.parquet")
+df_summary.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 
 # In[9]:
 
 
-df
-
-# In[11]:
-
-
 df_summary
 
-# In[17]:
-
-
-df_summary.filter(["isdelisted =Y" ])
-
-# In[4]:
-
-
-df_summary
-
-# In[5]:
+# In[10]:
 
 
 df_ratios = sov.data("ratios/normal", tickers=["TSLA", "META"]); df_ratios.tail()
 
-# In[6]:
+# In[11]:
 
 
 df_ratios.get_latest()
 
 # #### Relative Ratios
 
-# In[5]:
+# In[12]:
 
 
 df_percentile = sov.data("ratios/relative", start_date="2018-01-01", tickers=["TSLA", "META"])
 
-# In[ ]:
+# In[13]:
 
 
 df_summary.head()
 
-# In[6]:
+# In[14]:
 
 
 df_summary = sov.data("ratios/relative", frequency="latest")
 
 # #### Vizualising Ratios
+# 
+# These charts are interactive: run the cells to see them.
 
-# In[7]:
+# In[15]:
 
 
 import sovai as sov
 sov.plot("ratios", chart_type="benchmark")
 
-# In[8]:
+# In[16]:
 
 
 sov.plot("ratios", chart_type="relative")

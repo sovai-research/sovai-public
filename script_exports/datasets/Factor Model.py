@@ -25,17 +25,17 @@
 # To fetch the **full data** multiple **tickers** or identifiers like **cusip** and **openfigi**:
 # 
 # ```python
-# df = sov.data("query", tickers=["9033434", "IB94343", "43432", "AAPL"])
+# df = sov.data("query", tickers=["AAPL", "594918104", "BBG001S5N8T1"])
 # ```
 # 
 # To filter **any dataframe** just write some queries:
 # 
 # ```python
-# df.filter(["cash_short_term > 10m","start with ticker A","negative profits" ])
+# df.filter(["market_cap > 10b", "debt_ratio < 0.5"])
 # ```
 # 
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
@@ -43,7 +43,7 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
 
-# In[3]:
+# In[2]:
 
 
 %%time
@@ -51,7 +51,7 @@ df_accounting = sov.data("factors/accounting", tickers=["TSLA","MSFT","AAPL"], p
 
 # ### Composite Score
 
-# In[4]:
+# In[3]:
 
 
 weights = {
@@ -94,7 +94,7 @@ df_accounting['composite_score'] = df_accounting.apply(composite_score, axis=1)
 # 
 # *It's important to note that the strength and consistency of these relationships may vary across different markets, time periods, and economic conditions.*
 
-# In[5]:
+# In[4]:
 
 
 df_accounting.plot_line('composite_score')
@@ -103,12 +103,12 @@ df_accounting.plot_line('composite_score')
 # 
 # Addition of non-traditional financial metrics such as market risk, business risk, political risk, and inflation risk, this dataset helps in evaluating external factors that could impact a company's performance.
 
-# In[6]:
+# In[5]:
 
 
 df_comprehensive = sov.data("factors/comprehensive", tickers=["TSLA","MSFT"]); df_comprehensive.tail()
 
-# In[7]:
+# In[6]:
 
 
 df_comprehensive.plot_line("inflation_persistence")
@@ -122,7 +122,7 @@ df_comprehensive.plot_line("inflation_persistence")
 # * **Investor Benefit**: By tracking the coefficient values over time, investors can identify which factors have a significant influence on stock returns and how their impact changes. This information can help in making investment decisions based on the prevailing market conditions and factor exposures.
 # 
 
-# In[8]:
+# In[7]:
 
 
 df_coefficients = sov.data("factors/coefficients", tickers=["TSLA","MSFT"]); df_coefficients.tail()
@@ -133,7 +133,7 @@ df_coefficients = sov.data("factors/coefficients", tickers=["TSLA","MSFT"]); df_
 # - **Investor Benefit:** Lower standard errors suggest more precise coefficient estimates, increasing confidence in the factor relationships. Investors can assess the reliability of the factor models by monitoring the standard errors over time.
 # 
 
-# In[9]:
+# In[8]:
 
 
 df_standard_errors = sov.data("factors/standard_errors", tickers=["TSLA","MSFT"]); df_standard_errors.tail()
@@ -144,7 +144,7 @@ df_standard_errors = sov.data("factors/standard_errors", tickers=["TSLA","MSFT"]
 # - **Investor Benefit:** Significant t-statistics (usually greater than 2 or less than -2) indicate that the factor relationships are unlikely to be due to chance. Investors can focus on factors with consistently significant t-statistics, as they are more likely to have a real impact on stock returns.
 # 
 
-# In[10]:
+# In[9]:
 
 
 df_t_statistics = sov.data("factors/t_statistics", tickers=["TSLA","MSFT"]); df_t_statistics.tail()
@@ -160,7 +160,7 @@ df_t_statistics = sov.data("factors/t_statistics", tickers=["TSLA","MSFT"]); df_
 #   - Investor Benefit: A significant F-value indicates that the factor model as a whole is statistically meaningful. Investors can use the F-value to gauge the overall relevance of the model in explaining stock returns (generally F-value greater than 1).
 # 
 
-# In[11]:
+# In[10]:
 
 
 df_model_metrics = sov.data("factors/model_metrics", tickers=["TSLA","MSFT"]); df_model_metrics.tail()

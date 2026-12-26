@@ -8,7 +8,7 @@
 
 # ## Institutional Holdings
 
-# In[3]:
+# In[1]:
 
 
 import sovai as sov
@@ -16,64 +16,67 @@ import sovai as sov
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
+# 
+# `date` is the end of the quarter. `public_date` is the first day on which anyone could use the row, eight weeks later or more. In a backtest keep the rows whose `public_date` has come.
 
-# In[4]:
+# In[2]:
 
 
 df_institute = sov.data("institutional/trading", start_date="2004-04-30", tickers=["MSFT","TSLA", "AAPL","META","NFLX", "DDD"])
 
-# In[5]:
+# In[3]:
 
 
-df_institute.tail()
+df_known = df_institute[df_institute["public_date"] <= "2026-11-01"]
+df_known.tail()
 
 # #### Flow Prediction
 
-# In[6]:
+# In[4]:
 
 
 df_prediction = sov.data("institutional/flow_prediction", purge_cache=True)
 
-# In[7]:
+# In[5]:
 
 
 df_prediction
 
-# In[8]:
+# In[6]:
 
 
 df_prediction.sort_values("flow_prediction")
 
-# In[9]:
+# In[7]:
 
 
 df_prediction = sov.data("institutional/flow_prediction", frequency="difference")
 
-# In[10]:
+# In[8]:
 
 
 df_prediction.head()
 
 # **Ranking Report:** Sort by Ascending to get low-flow prediction Stocks:
 
-# In[11]:
+# In[9]:
 
 
 sov.report("institutional/flow_prediction", report_type="ranking")
 
 # #### Institutional Prediction Plot
 # 
-# ``Predicted Flows`` is good for forming trading startegies. For the first round it takes around 2 mins to download and process the data. 
+# ``Predicted Flows`` over time, by group. For the first round it takes around 2 mins to download and process the data. This chart is interactive: run the cell to see it. 
 
-# In[12]:
+# In[10]:
 
 
 sov.plot("institutional", chart_type="prediction")
 
 # ### Advanced Study
-# Let's take a look at the ``predicted flows`` and ``actual flows`` over time. For the first round it takes around **``2 mins``** to download and process the data.
+# Let's take a look at the ``predicted flows`` and ``actual flows`` over time. For the first round it takes around **``2 mins``** to download and process the data. This chart is interactive: run the cell to see it.
 
-# In[16]:
+# In[11]:
 
 
 sov.plot("institutional", chart_type="flows")
