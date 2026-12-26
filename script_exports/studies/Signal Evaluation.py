@@ -10,61 +10,47 @@
 # 
 # Evaluate the quality of a proposed alpha trading signal.
 
-# In[11]:
+# In[1]:
 
 
 import sovai as sov
  
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# In[12]:
+# In[2]:
 
 
-df_comprehensive = sov.data("factors/comprehensive", full_history=True)
+# The 100 largest companies in the first week of 2021, those bought or failed since included
+size = sov.data("ratios/normal", columns=["market_cap"], start_date="2021-01-01", end_date="2021-01-08")
+largest = size["market_cap"].groupby("ticker").first().nlargest(100).index.tolist()
 
-# In[13]:
+df_comprehensive = sov.data("factors/comprehensive", tickers=largest, start_date="2021-01-01", end_date="2026-12-18")
+
+# In[3]:
 
 
 df_comprehensive.tail()
 
 # Let's focus on the sensitivity of firms on `business_risk` indicators, high value means they move in close conjunction with business risks. 
 
-# In[14]:
+# In[4]:
 
 
 df_risk = df_comprehensive[["business_risk"]]; del df_comprehensive; df_risk
 
 # ## Alpha Signal Evaluation
+# 
+# The portfolio buys the companies at 90 and above and sells short those at 10 and below. A position is held for four weeks. Costs are not taken off. The figures show what the module prints. This signal lost money in these years.
 
-# In[26]:
-
-
-from sovai import data
-
-df_closeadj = data("market/closeadj", full_history=True).rename({"closeadj": "price"}, axis=1)
-
-# df_merge = self.merge(
-# df_closeadj, left_index=True, right_index=True, how="left"
-# )
-
-# df_merge.isnull().sum()
-
-# df_merge["price"] = df_merge.groupby(level="ticker")["price"].ffill()
-
-# In[28]:
-
-
-df_closeadj
-
-# In[29]:
+# In[5]:
 
 
 evaluator = df_risk.signal_evaluator(verbose=True)
 
 # **Performance Plot:**
-# This plot showcases the cumulative performance of the strategy over time, accompanied by a rolling Sharpe ratio. It displays the strategy returns, a 95% confidence interval derived from random simulations, and the rolling Sharpe ratio on a secondary y-axis.
+# This plot showcases the cumulative performance of the strategy over time, accompanied by a rolling Sharpe ratio. It displays the strategy returns, a 98% band from 1,000 random portfolios, and the rolling Sharpe ratio on a secondary y-axis.
 
-# In[30]:
+# In[6]:
 
 
 evaluator.performance_plot
@@ -74,16 +60,16 @@ evaluator.performance_plot
 # This visualization presents the cumulative returns of the signal divided into deciles, illustrating how different strength levels of the signal perform over time. It also incorporates average Sharpe ratios for each decile.
 # 
 
-# In[31]:
+# In[7]:
 
 
 evaluator.signal_decile_plot
 
 # **Stress Test Plot:**
-# This plot demonstrates how the strategy performs during various historical stress events or market crises, providing insights into the strategy's robustness during challenging market conditions.
+# This plot demonstrates how the strategy performs during various historical stress events or market crises.
 # 
 
-# In[32]:
+# In[8]:
 
 
 evaluator.stress_plot
@@ -94,7 +80,7 @@ evaluator.stress_plot
 # 
 # 
 
-# In[33]:
+# In[9]:
 
 
 evaluator.drawdown_plot
@@ -103,7 +89,7 @@ evaluator.drawdown_plot
 # This plot illustrates the distribution of returns for the strategy, typically in the form of a histogram. It often includes key statistics such as mean return, standard deviation, and various risk metrics.
 # 
 
-# In[34]:
+# In[10]:
 
 
 evaluator.distribution_plot
@@ -113,18 +99,18 @@ evaluator.distribution_plot
 # This heatmap visualization displays the strategy's returns across different months and years, helping to identify any seasonal patterns in the strategy's performance.
 # 
 
-# In[35]:
+# In[11]:
 
 
 evaluator.returns_heatmap_plot
 
 # 
 # **Signal Autocorrelation Plot:**
-# This plot reveals the autocorrelation of the signal over time, offering insights into the signal's persistence and predictive power.
+# This plot reveals the autocorrelation of the signal over time, which shows how long it persists.
 # 
 # 
 
-# In[36]:
+# In[12]:
 
 
 evaluator.signal_correlation_plot
@@ -134,7 +120,7 @@ evaluator.signal_correlation_plot
 # 
 # 
 
-# In[37]:
+# In[13]:
 
 
 evaluator.turnover_plot
@@ -143,7 +129,7 @@ evaluator.turnover_plot
 # This comprehensive table presents key performance statistics for the strategy, including metrics such as annualized returns, Sharpe ratio, maximum drawdown, and other relevant indicators.
 # 
 
-# In[38]:
+# In[14]:
 
 
 evaluator.performance_table
@@ -152,7 +138,7 @@ evaluator.performance_table
 # This detailed table enumerates the worst drawdown periods for the strategy, including their magnitude, duration, and recovery times.
 # 
 
-# In[39]:
+# In[15]:
 
 
 evaluator.drawdown_table

@@ -13,8 +13,7 @@ import sovai as sov
 
 sov.token_auth(token="visit https://sov.ai/profile for your token")
 
-# Load ratios - takes around 5 mins to load data 
-df_mega = sov.data("accounting/weekly", start_date="2021-01-26").select_stocks("mega")
+df_mega = sov.data("accounting/weekly", start_date="2024-01-01").select_stocks("mega")
 
 # In[2]:
 
@@ -32,26 +31,26 @@ df_mega.head()
 #     Statistical and Distributional Features
 #     Position Features
 
-# In[ ]:
+# In[3]:
 
 
 # Example 1: Default parameters (lookback=None, features=None, every="all")
 result1 = df_mega.extract_features(every="all"); result1.head()
 
-# In[22]:
+# In[4]:
 
 
 # Example 2: Here we specify a lookback period, and how oftern we want the calculation to run
 result2 = df_mega.extract_features(lookback=12,every='week'); result2.head()
 
-# In[24]:
+# In[5]:
 
 
 # Example 3: Custom feature list for extraction
 result3 = df_mega.extract_features(lookback=12,every='week', features=["operating_working_capital","cash_short_term"]); result3.head()
 
 
-# In[26]:
+# In[6]:
 
 
 # Example 4: Using monthly rolling features with a lookback period of 2 months

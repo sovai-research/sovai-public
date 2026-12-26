@@ -10,7 +10,7 @@
 
 # There are two types of clustering models, time-series, and cross-sectional. CS involves feature extraction and clustering algorithm. 
 
-# In[38]:
+# In[1]:
 
 
 import sovai as sov
@@ -19,23 +19,23 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
 
-# In[43]:
+# In[2]:
 
 
 # Load ratios - takes around 5 mins to load data 
 df_accounting = sov.data("accounting/weekly", start_date="2023-01-26", purge_cache=True)
 
-# In[44]:
+# In[3]:
 
 
 df_accounting.shape
 
-# In[45]:
+# In[4]:
 
 
 df_accounting.head()
 
-# In[46]:
+# In[5]:
 
 
 # Choose long enough history for the model to train
@@ -48,17 +48,17 @@ df_mega = df_accounting.select_stocks("mega").date_range("2023-03-02")
 # #### All Features (5 minutes)
 # First think we can do is to calculate the clusters according to all the features as compared accross all the tickers in the dataset. 
 
-# In[47]:
+# In[6]:
 
 
 df_mega.head()
 
-# In[48]:
+# In[7]:
 
 
 df_cluster = df_mega.cluster()
 
-# In[49]:
+# In[8]:
 
 
 df_cluster.tail()
@@ -66,7 +66,7 @@ df_cluster.tail()
 # #### Specific Features
 # We can also focus on any specific feature in the dataset of tens of features like `total_debt`, `total_assets`, or as we are using below `ebit`. 
 
-# In[50]:
+# In[9]:
 
 
 df_cluster_ebit = df_mega.cluster(features=["ebit"]); df_cluster_ebit.tail()
@@ -74,7 +74,7 @@ df_cluster_ebit = df_mega.cluster(features=["ebit"]); df_cluster_ebit.tail()
 # We can also specify our own selection of multiple features like ``features=["total_assets","total_debt","ebit"]``.
 # 
 
-# In[51]:
+# In[10]:
 
 
 df_mega.cluster(features=["total_assets","total_debt","ebit"])
@@ -82,7 +82,7 @@ df_mega.cluster(features=["total_assets","total_debt","ebit"])
 # #### Downstream Calculations
 # There are many things you can do once the data is clustered in time series, for one, you can take the standard deviation of the standard deviation of similarity accross clusters. 
 
-# In[52]:
+# In[11]:
 
 
 import pandas as pd
@@ -114,14 +114,14 @@ sorted_df = (transformed_df.query("date == @max_date")
 
 # Companies who are stable and stay within their accounting cluster over time. 
 
-# In[53]:
+# In[12]:
 
 
 transformed_df.std().sort_values(ascending=False).tail(10)
 
 # Companies who are see-sawing through accounting clusters over time. 
 
-# In[54]:
+# In[13]:
 
 
 transformed_df.std().sort_values(ascending=False).head(10)
@@ -130,21 +130,21 @@ transformed_df.std().sort_values(ascending=False).head(10)
 # 
 # We can use our in-built distance functionality to get the distances between the ticker-cluster combinations.
 
-# In[55]:
+# In[14]:
 
 
 df_dist = df_cluster.drop(columns=["labels"]).distance(orient="time-series"); df_dist
 
 # Distance calculation for companies with similar clusters:
 
-# In[56]:
+# In[15]:
 
 
 df_dist.sort_values(["AMZN"])[["AMZN"]].T
 
 # What about ebit clustering distance?
 
-# In[57]:
+# In[16]:
 
 
 df_cluster_ebit.drop(columns=["labels"]).distance(orient="time-series").sort_values(["AMZN"])[["AMZN"]].T
@@ -152,7 +152,7 @@ df_cluster_ebit.drop(columns=["labels"]).distance(orient="time-series").sort_val
 # #### Summary
 # This gives you a quick summary of the last 6-months data
 
-# In[58]:
+# In[17]:
 
 
 df_mega.cluster("summary")
@@ -160,17 +160,20 @@ df_mega.cluster("summary")
 # #### Vizualisation
 # Each colored line represents a distance to centroid of the cluster. The centroid is the average pattern of all time series assigned to that cluster. These are similarity scores (based on cross-correlation). Selecting features shows you the different shapes over time. 
 
-# In[60]:
+# In[18]:
 
 
+# This chart is interactive: run the cell to see it.
 df_mega.cluster("line_plot")
 
-# In[61]:
+# In[19]:
 
 
+# This chart is interactive: run the cell to see it.
 df_mega.cluster("scatter_plot")
 
-# In[62]:
+# In[20]:
 
 
+# This chart is interactive: run the cell to see it.
 df_mega.cluster("animation_plot")
