@@ -17,7 +17,7 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
 # 
-# `date` is the end of the quarter. `public_date` is the first day on which anyone could use the row, about eight weeks later. In a backtest keep the rows whose `public_date` has come.
+# `date` is the end of the quarter. `public_date` is the first day on which anyone could use the row, eight weeks later or more. In a backtest keep the rows whose `public_date` has come.
 
 # In[2]:
 
