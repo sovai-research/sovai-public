@@ -7,8 +7,20 @@
 !pip install uv && uv pip install sovai['full'] --system > output.log 2>&1
 
 # ## Government Spending
+# 
+# US federal contracts since 1 October 2007, from USAspending.gov, each linked to the company that received it. Grants and loans are not included.
+# 
+# - `spending/transactions` has every contract action. Use it for amounts, and keep the negative ones: they are money taken back.
+# - `spending/awards` has one row per contract, in its latest state. `potential_total_value_of_award` is a ceiling and not money spent, so do not add it up.
+# - `spending/entities` lists the recipients linked to a company, without dates. The other five tables have one row per contract and fiscal year.
+# 
+# `date` is the day of the contract action, not the day it became public. The Defense Department publishes 90 days late, so the newest three months are too low.
+# 
+# `owner_basis` says how the company was found: `dated` from a record that it owned the recipient on that day, `name` from the recipient's name alone, so an old row can stand under a later owner, `parent` from the parent that the government reports.
+# 
+# Ask by ticker: that gives the whole group. `seids=` gives one legal entity.
 
-# In[2]:
+# In[1]:
 
 
 import sovai as sov
@@ -16,109 +28,91 @@ sov.token_auth(token="visit https://sov.ai/profile for your token")
 
 # #### Processed Dataset
 
-# In[ ]:
+# In[2]:
 
 
-df_awards = sov.data("spending/awards",  purge_cache=True, start_date="2025-09-01")
+df_awards = sov.data("spending/awards",  tickers=["MSFT","PFE","TSLA"], full_history=True, purge_cache=True)
 
-# In[4]:
+# In[3]:
 
 
 df_awards.head()
 
-# In[ ]:
-
-
-df_contracts = sov.data("spending/contracts",  purge_cache=True, start_date="2025-09-01")
-
-# In[7]:
-
-
-df_contracts
-
-# In[5]:
+# In[4]:
 
 
 df_contracts = sov.data("spending/contracts", tickers=["AAPL","MSFT","PFE"], start_date="2017-11-20", purge_cache=True)
 
+# In[5]:
+
+
+df_contracts
+
 # In[6]:
 
 
-df_contracts
+df_transactions = sov.data("spending/transactions", tickers=["MSFT","PFE","TSLA"], full_history=True, purge_cache=True)
 
-# In[10]:
-
-
-df_contracts
-
-# In[13]:
-
-
-df_transactions = sov.data("spending/transactions", tickers=["MSFT","TSLA"], purge_cache=True)
-
-# In[14]:
+# In[7]:
 
 
 df_transactions
 
-# In[15]:
+# In[8]:
 
 
-df_product = sov.data("spending/product", tickers=["MSFT","TSLA"])
+df_product = sov.data("spending/product", tickers=["MSFT","TSLA"], full_history=True)
 
 
-# In[16]:
+# In[9]:
 
 
 df_product.head()
 
-# In[17]:
+# In[10]:
 
 
 df_entities = sov.data("spending/entities", tickers=["MSFT","TSLA"])
 
-# In[18]:
+# In[11]:
 
 
 df_entities.tail()
 
-# In[19]:
+# In[12]:
 
 
-df_location = sov.data("spending/location", tickers=["MSFT","TSLA"])
+df_location = sov.data("spending/location", tickers=["MSFT","TSLA"], full_history=True)
 
-# In[20]:
+# In[13]:
 
 
 df_location.tail()
 
-# In[21]:
+# In[14]:
 
 
-df_competition = sov.data("spending/competition", tickers=["MSFT","TSLA"])
+df_competition = sov.data("spending/competition", tickers=["MSFT","TSLA"], full_history=True)
 
 
-# In[22]:
+# In[15]:
 
 
 df_competition.head()
 
-# In[29]:
+# In[16]:
 
 
-df_compensation = sov.data("spending/compensation", full_history=True)
+# Pay of a recipient's five best-paid officers. Few recipients report it. The table has their names too
+df_compensation = sov.data("spending/compensation", tickers=["LDOS"], full_history=True,
+                           columns=["recipient_name", "highly_compensated_officer_1_amount", "highly_compensated_officer_2_amount", "owner_basis"])
 
-# In[31]:
-
-
-df_compensation.tail()
-
-# In[33]:
+# In[17]:
 
 
-df_contracts
+df_compensation.dropna(subset=["highly_compensated_officer_1_amount"]).tail()
 
-# In[44]:
+# In[18]:
 
 
 import pandas as pd
@@ -137,10 +131,10 @@ def create_interactive_plots(df_filtered):
     # Create a dropdown widget for plot selection
     plot_dropdown = widgets.Dropdown(
         options=[
-            'Cumulative Potential Total Value',
-            'Dynamic Rolling Average Contract Size'
+            'Cumulative Obligations',
+            'Dynamic Rolling Average per Action'
         ],
-        value='Cumulative Potential Total Value',
+        value='Cumulative Obligations',
         description='Select Plot:',
     )
 
@@ -154,12 +148,12 @@ def create_interactive_plots(df_filtered):
         # Ensure 'date' is a datetime
         df_ticker['date'] = pd.to_datetime(df_ticker['date'])
 
-        if plot_type == 'Cumulative Potential Total Value':
+        if plot_type == 'Cumulative Obligations':
             # Resample end-of-month, sum, cumsum, then reset index so Plotly sees the dates
             df_monthly = (
                 df_ticker
                 .set_index('date')
-                .resample('M')['potential_total_value_of_award']
+                .resample('ME')['federal_action_obligation']
                 .sum()
                 .cumsum()
                 .reset_index()
@@ -167,11 +161,11 @@ def create_interactive_plots(df_filtered):
             fig = px.line(
                 df_monthly,
                 x='date',
-                y='potential_total_value_of_award',
-                title='Cumulative Potential Total Value of Award',
+                y='federal_action_obligation',
+                title='Cumulative Obligations (US dollars)',
                 labels={
                     'date': 'Date',
-                    'potential_total_value_of_award': 'Cumulative Potential Total Value'
+                    'federal_action_obligation': 'Cumulative Obligations'
                 },
                 markers=True,
             )
@@ -180,7 +174,7 @@ def create_interactive_plots(df_filtered):
             # dynamic window: 5% of total points (at least 1)
             window = max(int(len(df_ticker) * 0.05), 1)
             df_ticker['rolling_avg'] = (
-                df_ticker['potential_total_value_of_award']
+                df_ticker['federal_action_obligation']
                 .rolling(window=window)
                 .mean()
             )
@@ -188,10 +182,10 @@ def create_interactive_plots(df_filtered):
                 df_ticker,
                 x='date',
                 y='rolling_avg',
-                title='Dynamic Rolling Average Contract Size',
+                title='Dynamic Rolling Average per Action (US dollars)',
                 labels={
                     'date': 'Date',
-                    'rolling_avg': 'Rolling Average Contract Size'
+                    'rolling_avg': 'Rolling Average per Action'
                 },
                 markers=True,
             )
@@ -218,6 +212,18 @@ def create_interactive_plots(df_filtered):
     _on_change(None)
 
 
-# Example call (assuming you have df_contracts defined):
-create_interactive_plots(df_contracts.reset_index())
+# The amounts of every contract action, from spending/transactions
+create_interactive_plots(df_transactions.reset_index())
 
+
+# In[19]:
+
+
+# Money committed per US fiscal year, which runs from October to September. Fiscal year 2027 has only begun
+df_years = df_transactions.reset_index()
+df_years["fiscal_year"] = df_years["date"].dt.year + (df_years["date"].dt.month >= 10)
+df_years = df_years.groupby(["fiscal_year", "ticker"], as_index=False)["federal_action_obligation"].sum()
+
+px.bar(df_years, x="fiscal_year", y="federal_action_obligation", color="ticker", barmode="group",
+       title="Federal contract obligations per fiscal year",
+       labels={"fiscal_year": "Fiscal year", "federal_action_obligation": "US dollars", "ticker": "Ticker"}).show()
